@@ -88,10 +88,14 @@ where
 - исключил столбец f.title из выражения "sum(p.amount) over (partition by c.customer_id, f.title)";
 - исключил таблицу film из FROM;
 - добавил индексы на столбец payment_date для таблицы payment:
+```
 CREATE INDEX payment_payment_date_IDX USING BTREE ON sakila.payment (payment_date);
 CREATE INDEX payment_payment_date_date_IDX USING BTREE ON sakila.payment (( CAST(payment_date as date) ));
+```
 - добавил индекс на столбец payment_date для таблицы rental:
+```
 CREATE INDEX rental_rental_date_IDX USING BTREE ON sakila.rental (rental_date);
+```
 
 Выполнил explain analyze оптимизированного запроса:
 
